@@ -78,3 +78,12 @@ $$
 
 ### RStudio Implementation
 In RStudio, exact intervals for Poisson variables within the `lolcat` ecosystem are executed using:
+
+```R
+poisson.test.onesample.simple(x, n = 1, conf.level = 0.95)
+```
+
+**Parameter Breakdown:**
+* `x`: Observed total number of discrete events.
+* `n`: Total baseline exposure window (time, spatial area, or sample indexing multiplier). Point estimate $\hat{\lambda} = \frac{x}{n}$. Defaults to `1`.
+* `conf.level`: Confidence coefficient ($1 - \alpha$), typically `0.95`.
