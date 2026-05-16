@@ -31,7 +31,7 @@ $$
 $$
 
 > [!NOTE]
-> In R, the mathematical function $\beta(\cdot)$ maps directly to the `qbeta(p, shape1, shape2)` quantile function. The shape parameters alter slightly between the lower and upper bounds to adjust the degrees of freedom required to precisely contain the discrete tail probabilities.
+> The mathematical function $\beta(\cdot)$ is the inverse of the Beta distribution CDF, which maps directly to the `qbeta(p, shape1, shape2)` quantile function in R. The shape parameters alter slightly between the lower and upper bounds to adjust the degrees of freedom required to precisely contain the discrete tail probabilities.
 
 ### RStudio Implementation
 To compute these intervals using the `lolcat` package (installable via `remotes::install_github("burrm/lolcat")`), use the following functions:
