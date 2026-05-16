@@ -85,34 +85,6 @@ $$
 In RStudio, exact intervals for Poisson variables within the `lolcat` ecosystem are executed using:
 
 
-BBBB
-
-## Poisson Counts
-
-Parallel to the binomial distribution, a multitude of approximations exist for rates, but `lolcat` leverages the exact mathematical formulation derived directly from the **exact Poisson distribution**.
-
-### Mathematical Formulation
-The exact Poisson confidence interval for a Poisson Count uses the quantile values from the continuous **Gamma distribution** ($G$). The Gamma distribution acts as the continuous conjugate space for Poisson processes.
-
-Let:
-* $n$ = total exposure time, area, or sample size multiplier
-* $\lambda$ = estimated rate per unit of exposure
-* $x$ = total observed event counts, defined by:
-
-$$x = \lambda \cdot n$$
-
-The exact rate interval limits are calculated via:
-
-$$
-\begin{alignat*}{4}
-&&\lambda_{Lower} &= \frac{G\left(\frac{\alpha}{2}, x\right)}{n} && \\
-&&\lambda_{Upper} &= \frac{G\left(1 - \frac{\alpha}{2}, x + 1\right)}{n} && \\
-\end{alignat*}
-$$
-
-### RStudio Implementation
-In RStudio, exact intervals for Poisson variables within the `lolcat` ecosystem are executed using:
-
 ```R
 poisson.test.onesample.simple(x, n = 1, conf.level = 0.95)
 ```
