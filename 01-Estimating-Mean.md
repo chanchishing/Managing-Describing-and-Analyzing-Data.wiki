@@ -5,6 +5,7 @@
 START: Continuous Data 
   │
   └───> STEP 1: Run Normality Test
+          |     (e.g. Anderson Darling Normality Test, Shapiro-Wilk Test)
           │
           ├───> PASS: Data IS Normal (p ≥ 0.05)
           │       │
