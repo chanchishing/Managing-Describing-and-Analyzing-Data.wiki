@@ -2,14 +2,13 @@
 
 Confidence intervals can be calculated for various statistics beyond simple sample means. When dealing with discrete data, relying on the Central Limit Theorem (CLT) for normal approximations can lead to poor interval coverage if the sample size $n$ is small ($n < 30$) or parameters are near extreme boundaries ($0$ or $1$). 
 
-To resolve this, **exact confidence intervals** are computed using the underlying discrete probability distributions directly, eliminating reliance on large-sample approximations.
+To resolve this, **exact confidence intervals** are computed using the underlying discrete probability distributions directly, eliminating reliance on large-sample approximations of CLT.
 
 * **Proportion:** Evaluated via the exact Binomial distribution.
 * **Poisson Counts:** Evaluated via the exact Poisson distribution.
 
----
 
-## Proportion (Exact Binomial)
+## Binomial Proportion (Exact Binomial)
 
 Many formulas exist to generate confidence intervals for proportions. To ensure strict probability coverage even with small sample sizes, the `lolcat` package utilizes calculations based on the **exact binomial distribution** (historically known as the *Clopper-Pearson* interval).
 
