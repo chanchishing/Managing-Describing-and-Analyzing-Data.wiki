@@ -31,7 +31,7 @@ $$
 $$
 
 > [!NOTE]
-> The mathematical function $\beta(\cdot)$ is the inverse of the Beta distribution CDF, which maps directly to the `qbeta(p, shape1, shape2)` quantile function in R. The shape parameters alter slightly between the lower and upper bounds to adjust the degrees of freedom required to precisely contain the discrete tail probabilities.
+> $\beta(\cdot)$ is the inverse of the Beta distribution CDF, which maps directly to the `qbeta(p, shape1, shape2)` quantile function in R. The shape parameters alter slightly between the lower and upper bounds to adjust the degrees of freedom required to precisely contain the discrete tail probabilities.
 
 ### RStudio Implementation
 To compute these intervals using the `lolcat` package (installable via `remotes::install_github("burrm/lolcat")`), use the following functions:
@@ -52,6 +52,40 @@ proportion.test.onesample.exact.simple(x, n, conf.level = 0.95)
 * `conf.level`: Confidence coefficient ($1 - \alpha$), typically `0.95`.
 
 ---
+
+## Poisson Counts
+
+Parallel to the binomial distribution, a multitude of approximations exist for rates, but `lolcat` leverages the exact mathematical formulation derived directly from the **exact Poisson distribution**.
+
+### Mathematical Formulation
+The exact Poisson confidence interval for a Poisson Count uses values from the **Inverse Cumulative Distribution Function (Inverse CDF / Quantile Function)** of the continuous **Gamma distribution** ($G$). 
+
+Unlike the Beta distribution, the function $G(\cdot)$ requires only **one continuous parameter** inside the parentheses here because the standard rate parameter is locked at $1$ to match the discrete unit scale of the Poisson count. Since Poisson processes track occurrences over an open-ended window ($\ge 0$ with no upper bound or "failures"), the shape of the curve depends entirely on a single data metric: the raw event count ($x$). The baseline exposure variable $n$ is handled entirely outside of the Gamma quantile function as a division modifier to scale the raw count boundaries into a rate ($\lambda$).
+
+Let:
+* $n$ = total exposure time, area, or sample size multiplier
+* $\lambda$ = estimated rate per unit of exposure
+* $x$ = total observed event counts, defined by:
+
+$$x = \lambda \cdot n$$
+
+The exact rate interval limits are calculated via:
+
+$$
+\begin{alignat*}{4}
+&&\lambda_{Lower} &= \frac{G\left(\frac{\alpha}{2}, x\right)}{n} && \\
+&&\lambda_{Upper} &= \frac{G\left(1 - \frac{\alpha}{2}, x + 1\right)}{n} && \\
+\end{alignat*}
+$$
+
+> [!NOTE]
+> $G(\cdot)$ is the inverse of the Gamma Distribution CDF which maps directly to the `qgamma(p, shape, rate = 1)` quantile function of R, where `shape = x` (or `x + 1`) is the single parameter provided by your data.
+
+### RStudio Implementation
+In RStudio, exact intervals for Poisson variables within the `lolcat` ecosystem are executed using:
+
+
+BBBB
 
 ## Poisson Counts
 
