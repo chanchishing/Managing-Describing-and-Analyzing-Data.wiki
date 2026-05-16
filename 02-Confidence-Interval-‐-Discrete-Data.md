@@ -35,3 +35,11 @@ $$
 
 ### RStudio Implementation
 To compute these intervals using the `lolcat` package (installable via `remotes::install_github("burrm/lolcat")`), use the following functions:
+
+```R
+# Full hypothesis testing framework along with the exact interval
+proportion.test.onesample.exact(x, n, p = 0.5, alternative = "two.sided", conf.level = 0.95)
+
+# Streamlined calculation strictly focused on bounding limits
+proportion.test.onesample.exact.simple(x, n, conf.level = 0.95)
+```
