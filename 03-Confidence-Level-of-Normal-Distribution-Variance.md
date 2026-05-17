@@ -30,6 +30,9 @@ Let:
 * $\sigma$ = population standard deviation parameter
 * $\alpha$ = significance level (where Confidence Level = $1 - \alpha$)
 
+> [!NOTE]
+> $\chi^2_{\alpha/2}$ and $\chi^2_{1-\alpha/2}$ are Inverse CDF) for the Chi-Squared distribution, which map directly to the `qchisq(p, df)` in base R.
+
 > [!IMPORTANT]
 > **Strict Normality Constraint:** This formulation is exclusively applicable to data drawn from a **Normal Distribution**. Because a Chi-Squared distribution is defined mathematically as the sum of squared, independent standard normal variables ($Z^2$), this interval framework possesses zero robustness against non-normality. If the underlying population exhibits high kurtosis or heavy tails, this interval will be too narrow, underestimating true uncertainty.
 
@@ -49,6 +52,3 @@ variance.test.onesample.simple(sample.variance, sample.size, conf.level = 0.95)
 * `sample.variance`: The calculated sample variance ($s^2$).
 * `sample.size`: The total number of observations ($n$) used to derive the variance.
 * `conf.level`: Confidence coefficient ($1 - \alpha$), typically `0.95`.
-
-> [!NOTE]
-> In base R, the mathematical functions $\chi^2_{\alpha/2}$ and $\chi^2_{1-\alpha/2}$ map directly to the `qchisq(p, df)` quantile function, which represents the Inverse Cumulative Distribution Function (Inverse CDF) for the Chi-Squared distribution.
