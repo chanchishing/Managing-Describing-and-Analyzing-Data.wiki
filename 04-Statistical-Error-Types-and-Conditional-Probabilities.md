@@ -9,7 +9,6 @@ When running a hypothesis test, there are four possible outcomes based on realit
 | **$H_0$ is Actually True** (Status Quo) | **Correct Decision** (Confidence: $1 - \alpha$) | **Type I Error** (Significance Level: $\alpha$) |
 | **$H_0$ is Actually False** (Real Change) | **Type II Error** (Beta Risk: $\beta$) | **Correct Decision** (Statistical Power: $1 - \beta$) |
 
----
 
 ## 2. Core Operational Definitions
 
