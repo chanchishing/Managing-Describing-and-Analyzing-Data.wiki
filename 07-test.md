@@ -56,15 +56,17 @@ This documentation provides comprehensive reference architectures, mathematical 
 ### Case A: Independent Samples - Presumed Equal Variances
 * **Experimental Design**: Subjects are assigned to two distinct groups completely independent of one another. The background variance of both groups is assumed identical ($\sigma_1^2 = \sigma_2^2$).
 * **Test Statistic & Degrees of Freedom**:
+
 $$t = \frac{(\bar{X}_1 - \bar{X}_2) - (\mu_1 - \mu_2)}{\sqrt{s_p^2 \left(\frac{1}{n_1} + \frac{1}{n_2}\right)}} \quad \text{where } df = n_1 + n_2 - 2$$
+
 * **Pooled Variance Derivation**:
+
 $$
 \begin{alignat*}{4}
 && s_p^2 &= \frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2} && \\
 \end{alignat*}
 $$
 
----
 
 ### Case B: Independent Samples - Presumed Unequal Variances
 * **Experimental Design**: Distinct groups where the assumption of variance homogeneity is violated ($\sigma_1^2 \neq \sigma_2^2$). Employs Welch’s $t$-test.
