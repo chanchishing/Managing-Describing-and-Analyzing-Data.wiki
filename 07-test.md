@@ -138,12 +138,24 @@ cor.pearson.r.onesample(r = r_val, n = length(x1), alternative = "two.sided")
 
 $$t = \frac{(\bar{X}_1 - \bar{X}_2) - (\mu_1 - \mu_2)}{\sqrt{\frac{s_1^2}{n} + \frac{s_2^2}{n} - 2r\left(\frac{s_1}{\sqrt{n}}\right)\left(\frac{s_2}{\sqrt{n}}\right)}} \quad \text{where } df = n - 1$$
 
+```R
+# lolcat test function to use 
+
+t.test.twosample.dependent(x1, x2, alternative = "two.sided", conf.level = 0.95)
+```
+
 
 ### Case D: Dependent Samples - Repeated Measures Summary Shortcut
 * **Experimental Design**: The same physical subjects are tracked sequentially (e.g., Before vs. After). The input dataset is summarized solely by the tracking difference metric $\bar{D}$ and its standard deviation $s_d$.
 * **Test Statistic & Degrees of Freedom**:
 
 $$t = \frac{\bar{D} - \mu_D}{\frac{s_d}{\sqrt{n}}} \quad \text{where } df = n - 1$$
+
+```R
+# lolcat test function to use 
+
+t.test.twosample.dependent.simple.dbar(dbar, sd, n, alternative = "two.sided", conf.level = 0.95)
+```
 
 
 ### Case E: Dependent Samples - Matched Pairs Summary Shortcut
@@ -152,6 +164,11 @@ $$t = \frac{\bar{D} - \mu_D}{\frac{s_d}{\sqrt{n}}} \quad \text{where } df = n - 
 
 $$t = \frac{\bar{D}_{\text{diff}} - \mu_{\text{diff}}}{\frac{s_d}{\sqrt{n}}} \quad \text{where } df = n - 1$$
 
+```R
+# lolcat test function to use 
+
+t.test.twosample.dependent.simple.meandiff(meandiff, sd, n, alternative = "two.sided", conf.level = 0.95)
+```
 
 
 ## 2. Theoretical Anatomy Deep Dive
@@ -174,48 +191,3 @@ $$
 By tracking the same subject or matching pairs tightly, a positive correlation ($r > 0$) causes the standard error to shrink. This reduction yields a higher calculated $t$-value, giving you a substantial statistical power advantage over independent evaluation options!
 
 
-
-```R
-# ==============================================================================
-# Case A: Independent Samples - Presumed Equal Variances
-# ==============================================================================
-t.test.twosample.independent(x1, x2, alternative = "two.sided", conf.level = 0.95)
-
-
-# ==============================================================================
-# Case B: Independent Samples - Presumed Unequal Variances
-# ==============================================================================
-t.test.twosample.independent.simple(
-  sample.mean1, sample.sd1, sample.n1, 
-  sample.mean2, sample.sd2, sample.n2, 
-  alternative = "two.sided", conf.level = 0.95
-)
-
-
-# ==============================================================================
-# Pre-Test Stage: Dependent Samples Association Validation Workflow
-# ==============================================================================
-# Step 1: Extract sample Pearson correlation coefficient
-r_val <- cor(x1, x2, method = "pearson")
-
-# Step 2: Test significance of the correlation parameter (Rho = 0)
-cor.pearson.r.onesample(r = r_val, n = length(x1), alternative = "two.sided")
-
-
-# ==============================================================================
-# Case C: Dependent Samples - Full Component Form (Raw Columns or Given r)
-# ==============================================================================
-t.test.twosample.dependent(x1, x2, alternative = "two.sided", conf.level = 0.95)
-
-
-# ==============================================================================
-# Case D: Dependent Samples - Repeated Measures Summary Shortcut (D-bar)
-# ==============================================================================
-t.test.twosample.dependent.simple.dbar(dbar, sd, n, alternative = "two.sided", conf.level = 0.95)
-
-
-# ==============================================================================
-# Case E: Dependent Samples - Matched Pairs Summary Shortcut (Mean Difference)
-# ==============================================================================
-t.test.twosample.dependent.simple.meandiff(meandiff, sd, n, alternative = "two.sided", conf.level = 0.95)
-```
