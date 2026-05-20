@@ -83,10 +83,10 @@ $$
 | **Alternative Population Mean** | $\mu_1$ | $16\text{ ms}$ | Center of the hypothetical optimized process ($\mu_0 - \Delta$). |
 | **Population Standard Deviation** | $\sigma$ | $3.5\text{ ms}$ | Measure of underlying process variation (assumed invariant). |
 | **Sample Size** | $n$ | $9$ | Planned number of physical units extracted per experiment. |
-| **Significance Level** | $\alpha$ | $0.05 \ (5\%)$ | Type I Error Rate: Fixed probability of falsely rejecting a true $H_0$. |
+| **Significance Level** | $\alpha$ | $0.05 \ (5\\%)$ | Type I Error Rate: Fixed probability of falsely rejecting a true $H_0$. |
 | **Critical Metric Threshold** | $\bar{X}_{\text{crit}}$ | $18.081\text{ ms}$ | The mathematical tripwire in raw operational units. |
-| **Type II Error Rate** | $\beta$ | $0.0372 \ (3.72\%)$ | Probability of failing to detect a true $4\text{ ms}$ process shift. |
-| **Statistical Power** | $1 - \beta$ | $0.9628 \ (96.28\%)$ | Sensitivity: Probability of successfully detecting a true $4\text{ ms}$ shift. |
+| **Type II Error Rate** | $\beta$ | $0.0372 \ (3.72\\%)$ | Probability of failing to detect a true $4\text{ ms}$ process shift. |
+| **Statistical Power** | $1 - \beta$ | $0.9628 \ (96.28\\%)$ | Sensitivity: Probability of successfully detecting a true $4\text{ ms}$ shift. |
 
 ### Deep Dive: Advanced Variable Modification Scenario
 If empirical testing reveals that a process modification drops the standard deviation from $\sigma_0 = 3.5\text{ ms}$ to a tighter $\sigma_1 = 2.0\text{ ms}$, the experimental parameters alter dynamically:
