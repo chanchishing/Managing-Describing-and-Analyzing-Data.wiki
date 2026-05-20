@@ -71,14 +71,15 @@ $$
 ### Case B: Independent Samples - Presumed Unequal Variances
 * **Experimental Design**: Distinct groups where the assumption of variance homogeneity is violated ($\sigma_1^2 \neq \sigma_2^2$). Employs Welch’s $t$-test.
 * **Test Statistic & Satterthwaite Degrees of Freedom**:
+
 $$t = \frac{(\bar{X}_1 - \bar{X}_2) - (\mu_1 - \mu_2)}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}$$
+
 $$
 \begin{alignat*}{4}
 && df^* &= \frac{\left(\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}\right)^2}{\frac{\left(\frac{s_1^2}{n_1}\right)^2}{n_1 - 1} + \frac{\left(\frac{s_2^2}{n_2}\right)^2}{n_2 - 1}} && \\
 \end{alignat*}
 $$
 
----
 
 ### Pre-Test Stage: Dependent Samples Association Validation
 Before executing dependent sample calculations, it is mandatory to test if the paired samples show a statistically meaningful relationship. If the correlation is non-significant, you lose statistical power by dropping your degrees of freedom down to $n-1$ without shrinking your standard error.
