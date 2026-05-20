@@ -1,3 +1,9 @@
+
+
+# Module: Two-Sample Hypothesis Testing (Independent & Dependent)
+
+This documentation provides comprehensive reference architectures, mathematical formulas, and exact custom package execution patterns for comparative two-sample tests of means.
+
 ```
 START: Two-Sample Hypothesis Test for Means
   │
@@ -47,11 +53,8 @@ START: Two-Sample Hypothesis Test for Means
 ```
 
 
-# Module: Two-Sample Hypothesis Testing (Independent & Dependent)
 
-This documentation provides comprehensive reference architectures, mathematical formulas, and exact custom package execution patterns for comparative two-sample tests of means.
-
-## 1. Core Framework and Case References
+## [1] Independent Samples (Distinct groups, random assignment)
 
 ### Case A: Independent Samples - Presumed Equal Variances
 * **Experimental Design**: Subjects are assigned to two distinct groups completely independent of one another. The background variance of both groups is assumed identical ($\sigma_1^2 = \sigma_2^2$).
