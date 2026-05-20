@@ -66,6 +66,12 @@ $$t = \frac{(\bar{X}_1 - \bar{X}_2) - (\mu_1 - \mu_2)}{\sqrt{s_p^2 \left(\frac{1
 # lolcat test function to use 
 
 t.test.twosample.independent(x1, x2, alternative = "two.sided", conf.level = 0.95)
+t.test.twosample.independent.simple(
+  sample.mean1, sample.sd1, sample.n1, 
+  sample.mean2, sample.sd2, sample.n2, 
+  alternative = "two.sided", conf.level = 0.95
+)
+
 ```
 
 
@@ -91,8 +97,10 @@ $$
 $$
 
 ```
-# lolcat test function to use 
+# lolcat test function to use
 
+#Note: same lolcat call as Case A, the default option of parameter assume.equal.variances="auto" to the call will switch formula according internal test result of variance equality
+t.test.twosample.independent(x1, x2, alternative = "two.sided", conf.level = 0.95)
 t.test.twosample.independent.simple(
   sample.mean1, sample.sd1, sample.n1, 
   sample.mean2, sample.sd2, sample.n2, 
