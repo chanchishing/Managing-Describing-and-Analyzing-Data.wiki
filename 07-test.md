@@ -121,6 +121,16 @@ $$
 
 > ⚠️ **CRITICAL INSTRUCTION**: If the $p$-value from the Pearson pre-test is $\ge \alpha$, **STOP**. Your pairing variable is invalid. Divert immediately to the **Independent Samples** track.
 
+```R
+# Pre-Test Stage: Dependent Samples Association Validation Workflow
+# Step 1: Extract sample Pearson correlation coefficient
+r_val <- cor(x1, x2, method = "pearson")
+
+# Step 2: Test significance of the correlation parameter (Rho = 0) using lolcat test function
+cor.pearson.r.onesample(r = r_val, n = length(x1), alternative = "two.sided")
+```
+
+
 
 ### Case C: Dependent Samples - Full Component Form
 * **Experimental Design**: Used when raw paired values are provided or when group metrics are accompanied by a known Pearson correlation value ($r$). This structural formulation explicitly discounts standard error based on paired covariance.
