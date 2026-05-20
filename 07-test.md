@@ -84,10 +84,14 @@ $$
 $$
 
 
+## [2] Dependent Sample / Paired Observations Linked in Pairs
+
 ### Pre-Test Stage: Dependent Samples Association Validation
 Before executing dependent sample calculations, it is mandatory to test if the paired samples show a statistically meaningful relationship. If the correlation is non-significant, you lose statistical power by dropping your degrees of freedom down to $n-1$ without shrinking your standard error.
 * **Hypotheses**: 
+
 $$H_0: \rho = 0 \quad \text{vs.} \quad H_1: \rho \neq 0$$
+
 * **Mathematical Underpinning of the Pre-Test**:
 $$
 \begin{alignat*}{4}
