@@ -113,6 +113,9 @@ To bridge this gap, technical metrics must be mapped directly to risk reduction,
 
 ### 6. Experimental Design & Power Analysis Formula Matrix
 
+In the lolcat package (version 2.0.1), the below functions are part of the Experimental Design Pipeline. Their job is to calculate either the Statistical Power ($1-\beta$) or the Required Sample Size ($n$) before you collect data, ensuring your experiment doesn't fail due to a bad setup.
+
+
 | Target Parameter | What you want to find | `lolcat` Function Name | Underlying Mathematical Formula / Bound |
 | :--- | :--- | :--- | :--- |
 | **Mean**<br>*(Variance Unknown)* | **Power ($1-\beta$)** | `power.mean.t.onesample()` | Uses a **Non-central $t$-distribution** with non-centrality parameter:<br>$$\delta = \frac{\mu_1 - \mu_0}{\sigma / \sqrt{n}}$$ |
