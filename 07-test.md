@@ -15,6 +15,56 @@ graph TD
     B -->|Dependent / Paired Samples| G{What is the experimental design?}
     G -->|Repeated Measures<br>Same subjects over time/conditions| H[Run Correlation Pre-Test<br>cor.pearson.r.onesample]
     G -->|Matched Pairs<br>Different subjects matched by design| I[MANDATORY Correlation Pre-Test<br>cor.pearson.r.onesample]
+
+
+
+```
+START: Two-Sample Hypothesis Test for Means
+  │
+  ├───[1] INDEPENDENT SAMPLES (Distinct groups, random assignment)
+  │    │
+  │    └───> Check Population Variances (σ₁², σ₂²)
+  │          │   (Note: Always assumed unknown in your core slides)
+  │          │
+  │          ├───> CASE A: Presumed EQUAL (σ₁² = σ₂²)
+  │          │     └───> Pooled-Variance t-Test (df = n₁ + n₂ - 2)
+  │          │           └───> Go to REFERENCE CASE A
+  │          │
+  │          └───> CASE B: Presumed UNEQUAL (σ₁² ≠ σ₂²)
+  │                └───> Welch's t-Test / Satterthwaite Approximation
+  │                      └───> Go to REFERENCE CASE B
+  │
+  └───[2] DEPENDENT SAMPLES / PAIRED OBS (Observations linked in pairs)
+       │
+       ├───> DESIGN 1: Repeated Measures (Same individual tested twice over time/conditions)
+       ├───> DESIGN 2: Matched Pairs (Different individuals paired explicitly by design parameters)
+       │
+       └───> STEP 1: RUN CORRELATION PRE-TEST (H₀: ρ = 0 vs. H₁: ρ ≠ 0)
+             │        Using: cor.pearson.r.onesample()
+             │
+             ├───> FAIL: Correlation is NOT significant (p ≥ α)
+             │     └───> Stop! Matching variable is irrelevant. Pairing failed.
+             │           Bypass dependent methods entirely ──> Divert to [1] INDEPENDENT SAMPLES
+             │
+             └───> PASS: Correlation IS significant (p < α)
+                   │     Dependency discount is mathematically valid!
+                   │
+                   └───> Check Available Dataset Structure
+                         │
+                         ├───> CASE C: Raw Columns Given OR Sample Metrics + Correlation Coefficient (r) Given
+                         │     └───> Long-Form Variance-Covariance t-Test (df = n - 1)
+                         │           └───> Go to REFERENCE CASE C
+                         │
+                         └───> Summary Statistics of Differences Only
+                               │
+                               ├───> CASE D: Design is Repeated Measures
+                               │     └───> Simple D-Bar Single Column Variant
+                               │           └───> Go to REFERENCE CASE D
+                               │
+                               └───> CASE E: Design is Matched Pairs
+                                     └───> Mean Difference Single Column Variant
+                                           └───> Go to REFERENCE CASE E
+```
     
     H & I --> J{Is correlation significant?<br>p < alpha}
     
