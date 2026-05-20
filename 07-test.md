@@ -115,12 +115,14 @@ $$t = \frac{(\bar{X}_1 - \bar{X}_2) - (\mu_1 - \mu_2)}{\sqrt{\frac{s_1^2}{n} + \
 ### Case D: Dependent Samples - Repeated Measures Summary Shortcut
 * **Experimental Design**: The same physical subjects are tracked sequentially (e.g., Before vs. After). The input dataset is summarized solely by the tracking difference metric $\bar{D}$ and its standard deviation $s_d$.
 * **Test Statistic & Degrees of Freedom**:
+
 $$t = \frac{\bar{D} - \mu_D}{\frac{s_d}{\sqrt{n}}} \quad \text{where } df = n - 1$$
 
 
 ### Case E: Dependent Samples - Matched Pairs Summary Shortcut
 * **Experimental Design**: Separate, distinct entities matched explicitly by design variables (e.g., identical twins, age-matched controls). The problem statement shortcut presents mean differences directly.
 * **Test Statistic & Degrees of Freedom**:
+
 $$t = \frac{\bar{D}_{\text{diff}} - \mu_{\text{diff}}}{\frac{s_d}{\sqrt{n}}} \quad \text{where } df = n - 1$$
 
 
