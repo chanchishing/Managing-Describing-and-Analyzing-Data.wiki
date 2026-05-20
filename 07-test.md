@@ -93,6 +93,7 @@ Before executing dependent sample calculations, it is mandatory to test if the p
 $$H_0: \rho = 0 \quad \text{vs.} \quad H_1: \rho \neq 0$$
 
 * **Mathematical Underpinning of the Pre-Test**:
+
 $$
 \begin{alignat*}{4}
 && t &= \frac{r}{\text{SE}_r} && \\
@@ -103,28 +104,26 @@ $$
 
 > ⚠️ **CRITICAL INSTRUCTION**: If the $p$-value from the Pearson pre-test is $\ge \alpha$, **STOP**. Your pairing variable is invalid. Divert immediately to the **Independent Samples** track.
 
----
 
 ### Case C: Dependent Samples - Full Component Form
 * **Experimental Design**: Used when raw paired values are provided or when group metrics are accompanied by a known Pearson correlation value ($r$). This structural formulation explicitly discounts standard error based on paired covariance.
 * **Test Statistic & Degrees of Freedom**:
+
 $$t = \frac{(\bar{X}_1 - \bar{X}_2) - (\mu_1 - \mu_2)}{\sqrt{\frac{s_1^2}{n} + \frac{s_2^2}{n} - 2r\left(\frac{s_1}{\sqrt{n}}\right)\left(\frac{s_2}{\sqrt{n}}\right)}} \quad \text{where } df = n - 1$$
 
-> 📌 **Tutor Correction Insight (Slide Typo)**: Note that lecture slide `image_d89a69.jpg` contained a typographical error stating the final term as $- 2r \frac{s_1}{\sqrt{n}} \frac{s_1}{\sqrt{n}}$. The second standard deviation parameter must evaluate to $s_2$ to account properly for structural cross-covariance!
-
----
 
 ### Case D: Dependent Samples - Repeated Measures Summary Shortcut
 * **Experimental Design**: The same physical subjects are tracked sequentially (e.g., Before vs. After). The input dataset is summarized solely by the tracking difference metric $\bar{D}$ and its standard deviation $s_d$.
 * **Test Statistic & Degrees of Freedom**:
 $$t = \frac{\bar{D} - \mu_D}{\frac{s_d}{\sqrt{n}}} \quad \text{where } df = n - 1$$
 
----
 
 ### Case E: Dependent Samples - Matched Pairs Summary Shortcut
 * **Experimental Design**: Separate, distinct entities matched explicitly by design variables (e.g., identical twins, age-matched controls). The problem statement shortcut presents mean differences directly.
 * **Test Statistic & Degrees of Freedom**:
 $$t = \frac{\bar{D}_{\text{diff}} - \mu_{\text{diff}}}{\frac{s_d}{\sqrt{n}}} \quad \text{where } df = n - 1$$
+
+
 
 ## 2. Theoretical Anatomy Deep Dive
 
