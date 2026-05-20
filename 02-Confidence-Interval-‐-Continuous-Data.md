@@ -56,7 +56,7 @@ START: Continuous Data
 
 
 
-## Calculating Confidence Intervals for Dispersion
+## Calculating Confidence Intervals for Dispersion (Goal D)
 
 Beyond estimating center tendencies like means or proportions, data analytics often requires bounding the parameters of statistical dispersion: **Variance ($\sigma^2$)** and **Standard Deviation ($\sigma$)**. 
 
