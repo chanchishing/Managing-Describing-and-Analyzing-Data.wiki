@@ -64,6 +64,7 @@ $$t = \frac{(\bar{X}_1 - \bar{X}_2) - (\mu_1 - \mu_2)}{\sqrt{s_p^2 \left(\frac{1
 
 ```R
 # lolcat test function to use 
+
 t.test.twosample.independent(x1, x2, alternative = "two.sided", conf.level = 0.95)
 ```
 
@@ -88,6 +89,16 @@ $$
 && df^* &= \frac{\left(\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}\right)^2}{\frac{\left(\frac{s_1^2}{n_1}\right)^2}{n_1 - 1} + \frac{\left(\frac{s_2^2}{n_2}\right)^2}{n_2 - 1}} && \\
 \end{alignat*}
 $$
+
+```
+# lolcat test function to use 
+
+t.test.twosample.independent.simple(
+  sample.mean1, sample.sd1, sample.n1, 
+  sample.mean2, sample.sd2, sample.n2, 
+  alternative = "two.sided", conf.level = 0.95
+)
+```
 
 
 ## [2] Dependent Sample / Paired Observations Linked in Pairs
@@ -154,7 +165,7 @@ By tracking the same subject or matching pairs tightly, a positive correlation (
 
 
 
-
+```R
 # ==============================================================================
 # Case A: Independent Samples - Presumed Equal Variances
 # ==============================================================================
@@ -197,3 +208,4 @@ t.test.twosample.dependent.simple.dbar(dbar, sd, n, alternative = "two.sided", c
 # Case E: Dependent Samples - Matched Pairs Summary Shortcut (Mean Difference)
 # ==============================================================================
 t.test.twosample.dependent.simple.meandiff(meandiff, sd, n, alternative = "two.sided", conf.level = 0.95)
+```
