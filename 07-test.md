@@ -62,6 +62,12 @@ START: Two-Sample Hypothesis Test for Means
 
 $$t = \frac{(\bar{X}_1 - \bar{X}_2) - (\mu_1 - \mu_2)}{\sqrt{s_p^2 \left(\frac{1}{n_1} + \frac{1}{n_2}\right)}} \quad \text{where } df = n_1 + n_2 - 2$$
 
+```R
+# lolcat test function to use 
+t.test.twosample.independent(x1, x2, alternative = "two.sided", conf.level = 0.95)
+```
+
+
 * **Pooled Variance Derivation**:
 
 $$
@@ -145,3 +151,49 @@ $$
 $$
 
 By tracking the same subject or matching pairs tightly, a positive correlation ($r > 0$) causes the standard error to shrink. This reduction yields a higher calculated $t$-value, giving you a substantial statistical power advantage over independent evaluation options!
+
+
+
+
+# ==============================================================================
+# Case A: Independent Samples - Presumed Equal Variances
+# ==============================================================================
+t.test.twosample.independent(x1, x2, alternative = "two.sided", conf.level = 0.95)
+
+
+# ==============================================================================
+# Case B: Independent Samples - Presumed Unequal Variances
+# ==============================================================================
+t.test.twosample.independent.simple(
+  sample.mean1, sample.sd1, sample.n1, 
+  sample.mean2, sample.sd2, sample.n2, 
+  alternative = "two.sided", conf.level = 0.95
+)
+
+
+# ==============================================================================
+# Pre-Test Stage: Dependent Samples Association Validation Workflow
+# ==============================================================================
+# Step 1: Extract sample Pearson correlation coefficient
+r_val <- cor(x1, x2, method = "pearson")
+
+# Step 2: Test significance of the correlation parameter (Rho = 0)
+cor.pearson.r.onesample(r = r_val, n = length(x1), alternative = "two.sided")
+
+
+# ==============================================================================
+# Case C: Dependent Samples - Full Component Form (Raw Columns or Given r)
+# ==============================================================================
+t.test.twosample.dependent(x1, x2, alternative = "two.sided", conf.level = 0.95)
+
+
+# ==============================================================================
+# Case D: Dependent Samples - Repeated Measures Summary Shortcut (D-bar)
+# ==============================================================================
+t.test.twosample.dependent.simple.dbar(dbar, sd, n, alternative = "two.sided", conf.level = 0.95)
+
+
+# ==============================================================================
+# Case E: Dependent Samples - Matched Pairs Summary Shortcut (Mean Difference)
+# ==============================================================================
+t.test.twosample.dependent.simple.meandiff(meandiff, sd, n, alternative = "two.sided", conf.level = 0.95)
