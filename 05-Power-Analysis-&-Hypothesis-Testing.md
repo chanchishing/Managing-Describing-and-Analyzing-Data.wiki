@@ -15,7 +15,7 @@ An engineering study is planned to evaluate the performance of a manufacturing m
 * **Applicability of Central Limit Theorem (CLT):** The Reference Sampling Distributions (RSDs) employed will be approximately normal. Because the underlying population is inherently normal due to mechanical consistency, this assumption holds true even for small sample sizes ($n = 9$).
 * **Variance Invariance:** The planning model assumes the underlying population standard deviation remains stable ($\sigma = 3.5\text{ ms}$) after the manufacturing process change, focusing exclusively on shifting the location parameter ($\mu$).
 
----
+
 
 ## 2. Mathematical Formulation of the Framework
 
@@ -30,7 +30,7 @@ To construct the power curve and compute Type II error metrics, specific boundar
 * **Boundary Condition of $H_0$:** Evaluated at $\mu = 20\text{ ms}$ to set the critical threshold line based on the maximum allowable Type I error ($\alpha = 0.05$).
 * **Target Condition of $H_1$:** Evaluated at the point alternative $\mu = 16\text{ ms}$ to calculate the exact probability of detection.
 
----
+
 
 ## 3. Step-by-Step Mathematical Derivations
 
@@ -71,7 +71,7 @@ $$
 \end{alignat*}
 $$
 
----
+
 
 ## 4. Analytical Interpretation & Variable Interaction
 
@@ -94,7 +94,6 @@ If empirical testing reveals that a process modification drops the standard devi
 * The narrower dispersion of the $H_1$ curve reduces its overlap with the null region. The standard error drops to $2.0 / \sqrt{9} = 0.667\text{ ms}$, shifting the critical score to $z = (18.081 - 16) / 0.667 \approx 3.12$. 
 * Consequently, $\beta$ plummets to $0.09\%$, and the **Statistical Power increases to $99.91\%$**, optimizing experimental detection capability.
 
----
 
 ## 5. Tutor Insight: Business & Executive Translation
 
@@ -111,9 +110,9 @@ To bridge this gap, technical metrics must be mapped directly to risk reduction,
 
 
 
-### 6. Experimental Design & Power Analysis Formula Matrix
+## 6. Experimental Design & Power Analysis Formula Matrix
 
-In the lolcat package (version 2.0.1), the below functions are part of the Experimental Design Pipeline. Their job is to calculate either the Statistical Power ($1-\beta$) or the Required Sample Size ($n$) before you collect data, ensuring your experiment doesn't fail due to a bad setup.
+In the `lolcat` package (version 2.0.1), the below functions are part of the Experimental Design Pipeline. Their job is to calculate either the Statistical Power ($1-\beta$) or the Required Sample Size ($n$) before you collect data, ensuring your experiment doesn't fail due to a bad setup.
 
 
 | Target Parameter | What you want to find | `lolcat` Function Name | Underlying Mathematical Formula / Bound |
