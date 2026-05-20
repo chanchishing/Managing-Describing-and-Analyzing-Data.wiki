@@ -107,3 +107,17 @@ To bridge this gap, technical metrics must be mapped directly to risk reduction,
 * **Critical Value ($18.081\text{ ms}$) $\rightarrow$ *The Environmental Noise Buffer*:** Explain this value as an analytical safety cushion. Due to standard day-to-day random variations, a genuinely successful $16\text{ ms}$ process can occasionally output a sample average of $17.5\text{ ms}$. Setting the alarm trigger at $18.081\text{ ms}$ ensures that a highly successful modification is not accidentally thrown away due to normal sample fluctuations.
 * **Statistical Power ($96.28\%$) $\rightarrow$ *Test Plan Reliability/Success Rate*:** Frame this metric as an operational guarantee. It states that if the engineering team successfully achieves their target $4\text{ ms}$ optimization, this test plan provides a $96.28\%$ statistical certainty of proving that success on the very first trial run.
 * **Sample Size ($n = 9$) $\rightarrow$ *Resource Allocation Efficiency*:** Frame this as a cost-minimization proof. The power analysis mathematically demonstrates that testing only 9 components provides high reliability, saving the organization from the unnecessary expense and downtime of running over-sized, bloated sample tests.
+
+
+
+
+### 6. Experimental Design & Power Analysis Formula Matrix
+
+| Target Parameter | What you want to find | `lolcat` Function Name | Underlying Mathematical Formula / Bound |
+| :--- | :--- | :--- | :--- |
+| **Mean**<br>*(Variance Unknown)* | **Power ($1-\beta$)** | `power.mean.t.onesample()` | Uses a **Non-central $t$-distribution** with non-centrality parameter:<br>$$\delta = \frac{\mu_1 - \mu_0}{\sigma / \sqrt{n}}$$ |
+| **Mean**<br>*(Variance Unknown)* | **Sample Size ($n$)** | `sample.size.mean.t.onesample()` | Uses iterative loops to solve for $n$ on the slide bound:<br>$$n \ge (t_{\alpha/2, (n-1)df} + t_{\beta, (n-1)df})^2 \frac{\sigma^2}{\Delta^2}$$ |
+| **Mean**<br>*(Variance Known)* | **Power ($1-\beta$)** | `power.mean.z.onesample()` | Uses the standard **Normal ($Z$) cumulative distribution**:<br>$$1 - \beta = \Phi\left(-z_{1-\alpha/2} + \frac{\|\mu_1 - \mu_0\|}{\sigma / \sqrt{n}}\right)$$ |
+| **Mean**<br>*(Variance Known)* | **Sample Size ($n$)** | `sample.size.mean.z.onesample()` | Closed-form exact algebraic solution using $z$-scores:<br>$$n = \left(\frac{z_{\alpha/2} + z_{\beta}}{\Delta / \sigma}\right)^2$$ |
+| **Variance / Dispersion** | **Power ($1-\beta$)** | `power.variance.onesample()` | Uses the **Chi-Square ($\chi^2$) distribution** test statistic:<br>$$\chi^2 = \frac{s^2(n-1)}{\sigma_0^2}$$ |
+| **Variance / Dispersion** | **Sample Size ($n$)** | `sample.size.variance.onesample()` | Iteratively solves for $n$ using the target variance ratio tail areas:<br>$$\frac{\chi^2_{1-\beta, n-1}}{\chi^2_{\alpha, n-1}} = \frac{\sigma_1^2}{\sigma_0^2}$$ |
