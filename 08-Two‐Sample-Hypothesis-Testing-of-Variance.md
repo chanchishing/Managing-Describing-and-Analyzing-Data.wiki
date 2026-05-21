@@ -2,6 +2,48 @@
 
 This documentation outlines the analytical frameworks, structural criteria, and exact programmatic executions for testing the equality of variances ($\sigma_1^2 = \sigma_2^2$) across independent and dependent experimental designs.
 
+```
+START: Two-Sample Hypothesis Test for Variances (σ₁² vs. σ₂²)
+  │
+  ├─── Assumption Check: Parent populations MUST be Normally Distributed!
+  │                      (The F-test is extremely sensitive to non-normality)
+  │
+  ├───[1] INDEPENDENT SAMPLES (Distinct groups, independent observations)
+  │    │
+  │    └───> Check Available Dataset Structure
+  │          │
+  │          ├───> CASE A: Raw Columns / Vectors Given (g1, g2)
+  │          │     └───> F-Test for Independent Vector Variances
+  │          │           R Call: variance.test.twosample.independent()
+  │          │
+  │          └───> CASE B: Summary Statistics Only (s₁², s₂², n₁, n₂)
+  │                └───> F-Test for Independent Summary Variances
+  │                      R Call: variance.test.twosample.independent.simple()
+  │
+  └───[2] PAIRED / DEPENDENT SAMPLES (Linked blocks, Repeated measures/Matched pairs)
+       │
+       └───> STEP 1: RUN CORRELATION PRE-TEST (H₀: ρ = 0 vs. H₁: ρ ≠ 0)
+             │        Using: cor.pearson.r.onesample.simple()
+             │
+             ├───> FAIL: Correlation is NOT significant (p ≥ α)
+             │     └───> Stop! Matching/Pairing failed to create dependency.
+             │           Bypass dependent methods ──> Divert to [1] INDEPENDENT SAMPLES
+             │
+             └───> PASS: Correlation IS significant (p < α)
+                   │     Dependency framework is mathematically unlocked!
+                   │
+                   └───> Check Available Dataset Structure
+                         │
+                         ├───> CASE C: Raw Columns / Vectors Given (g1, g2)
+                         │     └───> Paired Sample Variance Test (Pitman-Morgan)
+                         │           R Call: variance.test.twosample.dependent()
+                         │
+                         └───> CASE D: Summary Statistics + Sample Correlation (r) Given
+                               └───> Paired Variance Summary Test (Pitman-Morgan Summary)
+                                     R Call: variance.test.twosample.dependent.simple()
+```
+
+
 ## 1. Core Framework and Case References
 
 ### Case A: Independent Samples - Raw Vectors
