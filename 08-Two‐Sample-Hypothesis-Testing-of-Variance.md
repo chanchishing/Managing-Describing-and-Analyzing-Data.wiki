@@ -54,12 +54,29 @@ $$F = \frac{s_1^2}{s_2^2} \quad \text{where } df_1 = n_1 - 1, \; df_2 = n_2 - 1$
 
 > 📌 **Computational Practicality**: By convention, the larger sample variance is assigned to the numerator ($s_1^2 \ge s_2^2$). This maps the test statistic to $F \ge 1$, simplifying manual calculations to the right tail of the F-distribution.
 
----
+```R
+# lolcat call
+
+variance.test.twosample.independent(g1, g2, alternative = "two.sided", conf.level = 0.95)
+```
 
 ### Case B: Independent Samples - Summary Statistics
 * **Experimental Design**: Used when raw observations are missing, and only sample variances ($s_1^2, s_2^2$) and sizes ($n_1, n_2$) are provided. Assumes independent normal parent populations.
 * **Test Statistic & Degrees of Freedom**:
+
 $$F = \frac{s_1^2}{s_2^2} \quad \text{where } df_1 = n_1 - 1, \; df_2 = n_2 - 1$$
+
+```R
+# lolcat call
+
+variance.test.twosample.independent.simple(
+  sample.variance.g1 = s1^2,
+  sample.size.g1     = n1,
+  sample.variance.g2 = s2^2,
+  sample.size.g2     = n2,
+  conf.level         = 0.95
+)
+```
 
 ---
 
