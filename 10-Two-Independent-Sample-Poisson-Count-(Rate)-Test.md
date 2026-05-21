@@ -8,7 +8,7 @@ To guarantee the statistical validity of this test, the following two core crite
 * **Poisson Distribution Criteria:** The observed data must be discrete counts that conform to a Poisson distribution. This implies that within each process:
   * Events occur at a constant average rate.
   * The occurrence of one event does not change the probability of a subsequent event occurring.
-  * The variance of the distribution is approximately equal to its mean ($E[X] = \text{Var}(X)$).
+  * The variance of the distribution is approximately equal to its mean ($E[X] = \text{Var}(X)$ ).
 
 ### R Framework Implementations (`lolcat` Package)
 When analyzing rate differences computationally within the `lolcat` library environment, specific API wrappers are used depending on whether you are verifying individual distribution characteristics or executing the multi-sample rate comparative test.
