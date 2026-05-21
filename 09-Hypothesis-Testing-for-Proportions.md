@@ -26,7 +26,9 @@ Fisher's Exact Test evaluates the association between two categorical variables 
 The test evaluates whether the true underlying group proportions ($\pi_1$ and $\pi_2$) are equal.
 
 #### Hypotheses
+
 $$H_0: \pi_1 = \pi_2$$
+
 $$H_1: \pi_1 \neq \pi_2$$
 
 #### Structural Contingency Table ($2 \times 2$)
@@ -95,15 +97,17 @@ Unlike independent tests, the rows represent the outcome at **Time 1 (Before)** 
 Because concordant cells reflect stability, McNemar's test **ignores cells $a$ and $d$** entirely. The null hypothesis states that among the items that do change, transitioning from Pass $\rightarrow$ Fail is just as likely as transitioning from Fail $\rightarrow$ Pass.
 
 #### Hypotheses
+
 $$H_0: \text{Pass}_1\text{Fail}_2 = \text{Fail}_1\text{Pass}_2$$
 
 Where the degrees of freedom ($df$) equal $1$, and the sample size restriction is tracked via:
+
 $$(a+b) + (c+d) = (a+c) + (b+d) = n = \text{number of pairs}$$
 
 #### Test Statistic (Large-Sample Chi-Square Approximation)
 To correct for using a continuous Chi-squared distribution to model discrete counting data, the formula incorporates **Yates' Continuity Correction** (subtracting 1 inside the absolute value):
 
-$$\chi^2 = \frac{\{|b - c| - 1\}^2}{b + c}$$
+$$\chi^2 = \frac{\\{|b - c| - 1\\\}^2}{b + c}$$
 
 ### ⚠️ Critical Trap: The Column-Major R Matrix Setup
 When configuring matrices in R manually, R populates cells **by column** (column-major order). To match the structural requirements of McNemar's table where rows are "Before" and columns are "After", data must be arranged down columns:
