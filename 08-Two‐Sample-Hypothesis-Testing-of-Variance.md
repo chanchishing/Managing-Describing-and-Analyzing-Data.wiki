@@ -78,7 +78,7 @@ variance.test.twosample.independent.simple(
 )
 ```
 
-##[2] Paired / Dependent Samples (Linked blocks, Repeated measures/Matched pairs)
+## [2] Paired / Dependent Samples (Linked blocks, Repeated measures/Matched pairs)
 
 ### Pre-Test Stage: Dependent Samples Association Validation
 Executing a variance comparison test on dependent samples requires verifying that a meaningful correlation links the pairs. Without a statistically significant association, the covariance structures collapse, rendering dependent variance models invalid.
