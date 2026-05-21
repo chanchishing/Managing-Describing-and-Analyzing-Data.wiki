@@ -117,3 +117,39 @@ $$\text{Vector Index Layout:} \quad \text{Position 1} = a, \quad \text{Position 
 This dictates that the data vector must always be passed to the matrix constructor in the explicit sequence: `c(a, c, b, d)`. Shuffling rows or columns independently will flip concordant and discordant variables, rendering the test results invalid.
 
 > 🎓 **Exam Tip — Exact vs. Approximate Methods:** > Always look at your sample size constraints. The Chi-square test statistic is an **approximation method** best suited for larger sample sizes. If the number of discordant changes ($b + c$) is small, lean on the **exact binomial framework** (`proportion.test.mcnemar.simple`), which calculates an exact probability distribution rather than a continuous curve approximation.
+
+```R
+# ------------------------------------------------------------------------------
+# Method A: Exact Binomial Framework (lolcat Package)
+# ------------------------------------------------------------------------------
+# Highly recommended for small numbers of discordant shifts (b + c).
+# This takes the direct discordant cell counts as explicit parameters.
+
+cat("\n--- McNemar's Exact Binomial Test (lolcat) ---\n")
+mcnemar.exact <- proportion.test.mcnemar.simple(
+  b = 4,   # Pass -> Fail (Degraded)
+  c = 56   # Fail -> Pass (Improved)
+)
+print(mcnemar.exact)
+
+# ------------------------------------------------------------------------------
+# Method B: Large-Sample Chi-Square Approximation (Base R)
+# ------------------------------------------------------------------------------
+# Included for validation against large-sample theory matching slide 29.
+# CRITICAL TRAP: Pack vector using Column-Major Order -> c(a, c, b, d)
+mcnemar.vector <- c(56, 56, 4, 4) 
+
+maintenance.matrix <- matrix(
+  mcnemar.vector,
+  nrow = 2,
+  byrow = FALSE
+)
+
+# Attach spatial context mapping
+rownames(maintenance.matrix) <- c("Before: Pass", "Before: Fail")
+colnames(maintenance.matrix) <- c("After: Pass", "After: Fail")
+
+cat("\n--- McNemar's Chi-Square Approximation (With Yates' Correction) ---\n")
+mcnemar.approx <- mcnemar.test(maintenance.matrix, correct = TRUE)
+print(mcnemar.approx)
+```
