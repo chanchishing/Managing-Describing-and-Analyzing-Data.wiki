@@ -1,6 +1,4 @@
-
-
-# Module: Two-Sample Hypothesis Testing (Independent & Dependent)
+# Two-Sample Hypothesis Testing of Mean (Independent & Dependent)
 
 This documentation provides comprehensive reference architectures, mathematical formulas, and exact custom package execution patterns for comparative two-sample tests of means.
 
