@@ -96,6 +96,15 @@ $$
 
 > ⚠️ **CRITICAL INSTRUCTION**: If the $p$-value from the summary correlation test is $\ge \alpha$, **STOP**. Your pairing holds no statistical validity. Abort the dependent pathway and process the data using an independent model.
 
+```R
+# lolcat
+
+cor.pearson.r.onesample.simple(
+  r           = sample_r,
+  n           = paired_n,
+  alternative = "two.sided"
+)
+```
 
 ### Case C: Dependent Samples - Raw Vectors
 * **Experimental Design**: The same subjects are measured twice or explicitly matched by design criteria. It requires analyzing the structural relationship between the groups.
