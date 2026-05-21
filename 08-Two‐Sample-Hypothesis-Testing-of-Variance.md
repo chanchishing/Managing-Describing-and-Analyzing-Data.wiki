@@ -99,6 +99,8 @@ $$
 ```R
 # lolcat
 
+sample_r <- cor(x1, x2, method = "pearson")
+
 cor.pearson.r.onesample.simple(
   r           = sample_r,
   n           = paired_n,
