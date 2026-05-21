@@ -140,7 +140,7 @@ variance.test.twosample.dependent.simple(
   alternative        = "two.sided",
   conf.level         = 0.95
 )
-
+```
 
 ## 2. Theoretical Anatomy Deep Dive
 
