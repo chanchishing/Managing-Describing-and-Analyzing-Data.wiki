@@ -114,9 +114,9 @@ cor.pearson.r.onesample.simple(
   * Equal variances ($s_1^2 = s_2^2$) display as a balanced, uniform elliptical cloud running parallel to the reference line.
   * Unequal variances ($\sigma_1^2 \neq \sigma_2^2$) display as an asymmetric funnel or fan shape, showing expanding vertical spread across the axes.
 * **Test Statistic (Pitman-Morgan Form)**:
+
 $$t = \frac{(s_1^2 - s_2^2)\sqrt{n-2}}{2 s_1 s_2 \sqrt{1 - r^2}} \quad \text{where } df = n - 2$$
 
----
 
 ### Case D: Dependent Samples - Summary Statistics
 * **Experimental Design**: Tracking paired dependencies when raw vectors are absent. The problem statement provides the summary metric variances ($s_1^2, s_2^2$), the sample size ($n$), and the Pearson correlation coefficient ($r$).
