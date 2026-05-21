@@ -6,7 +6,6 @@ When analyzing categorical outcome data, selecting the correct statistical test 
 * **Fisher’s Exact Two-Sample Proportion Test:** Used for **Independent Groups** (evaluating distinct groups under different conditions).
 * **McNemar’s Test for Change:** Used for **Dependent Groups** (evaluating the same set of items or matched pairs before and after a treatment/event).
 
----
 
 ## 1. Fisher’s Exact Test (Independent Groups)
 
