@@ -107,7 +107,7 @@ $$(a+b) + (c+d) = (a+c) + (b+d) = n = \text{number of pairs}$$
 #### Test Statistic (Large-Sample Chi-Square Approximation)
 To correct for using a continuous Chi-squared distribution to model discrete counting data, the formula incorporates **Yates' Continuity Correction** (subtracting 1 inside the absolute value):
 
-$$\chi^2 = \frac{\\{|b - c| - 1\\\}^2}{b + c}$$
+$$\chi^2 = \frac{\\{|b - c| - 1\\}^2}{b + c}$$
 
 ### ⚠️ Critical Trap: The Column-Major R Matrix Setup
 When configuring matrices in R manually, R populates cells **by column** (column-major order). To match the structural requirements of McNemar's table where rows are "Before" and columns are "After", data must be arranged down columns:
