@@ -1,4 +1,4 @@
-# Two-Sample Hypothesis Testing of Mean (Independent & Dependent)
+# Two-Sample Hypothesis Testing of Mean 
 
 This documentation provides comprehensive reference architectures, mathematical formulas, and exact custom package execution patterns for comparative two-sample tests of means.
 
