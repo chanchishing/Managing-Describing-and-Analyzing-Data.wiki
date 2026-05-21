@@ -83,8 +83,11 @@ variance.test.twosample.independent.simple(
 ### Pre-Test Stage: Dependent Samples Association Validation
 Executing a variance comparison test on dependent samples requires verifying that a meaningful correlation links the pairs. Without a statistically significant association, the covariance structures collapse, rendering dependent variance models invalid.
 * **Hypotheses**:
+
 $$H_0: \rho = 0 \quad \text{vs.} \quad H_1: \rho \neq 0$$
+
 * **Mathematical Underpinning of the Pre-Test**:
+
 $$
 \begin{alignat*}{4}
 && t &= \frac{r\sqrt{n-2}}{\sqrt{1-r^2}} && \text{Where } df = n - 2 \\
@@ -93,7 +96,6 @@ $$
 
 > ⚠️ **CRITICAL INSTRUCTION**: If the $p$-value from the summary correlation test is $\ge \alpha$, **STOP**. Your pairing holds no statistical validity. Abort the dependent pathway and process the data using an independent model.
 
----
 
 ### Case C: Dependent Samples - Raw Vectors
 * **Experimental Design**: The same subjects are measured twice or explicitly matched by design criteria. It requires analyzing the structural relationship between the groups.
