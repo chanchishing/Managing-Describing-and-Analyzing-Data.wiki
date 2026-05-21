@@ -126,7 +126,21 @@ variance.test.twosample.dependent(g1, g2, alternative = "two.sided", conf.level 
 ### Case D: Dependent Samples - Summary Statistics
 * **Experimental Design**: Tracking paired dependencies when raw vectors are absent. The problem statement provides the summary metric variances ($s_1^2, s_2^2$), the sample size ($n$), and the Pearson correlation coefficient ($r$).
 * **Test Statistic & Degrees of Freedom**:
+
 $$t = \frac{(s_1^2 - s_2^2)\sqrt{n-2}}{2 s_1 s_2 \sqrt{1 - r^2}} \quad \text{where } df = n - 2$$
+
+```R
+# lolcat call
+
+variance.test.twosample.dependent.simple(
+  sample.variance.g1 = s1^2,
+  sample.variance.g2 = s2^2,
+  r                  = sample_r,
+  n                  = paired_n,
+  alternative        = "two.sided",
+  conf.level         = 0.95
+)
+
 
 ## 2. Theoretical Anatomy Deep Dive
 
