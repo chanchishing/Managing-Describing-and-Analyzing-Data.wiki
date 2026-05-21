@@ -45,7 +45,27 @@ $$p = \frac{(a + b)! (c + d)! (a + c)! (b + d)!}{a! b! c! d! N!}$$
 
 > 💡 **Tutor Insight — Matrix Swapping in Fisher’s Test:** > Because the hypergeometric formula evaluates the combination of all row and column factorials symmetrically in the numerator, **transposing or swapping rows/columns does not alter the math**. If you swap Group 1 and Group 2, or Pass and Fail, the calculated $p$-value remains exactly the same.
 
----
+
+```R
+# Example: Comparing Old vs New Valve Design (Bottle Filling Experiment)
+# Independent designs track unique elements per group.
+# Assuming lolcat package is loaded
+
+# 1. Parameter breakdown: 
+# Group 1 (Old Valve): Pass = 90, Fail = 10 -> Total n1 = 100
+# Group 2 (New Valve): Pass = 95, Fail =  5 -> Total n2 = 100
+
+# 2. Execute Fisher's Exact Test using the specialized lolcat function
+cat("--- Fisher's Exact Test Results (lolcat) ---\n")
+fisher.lolcat <- proportion.test.twosample.exact.simple(
+  x1 = 90,  # Number of successes (Passes) in Group 1
+  n1 = 100, # Total sample size of Group 1
+  x2 = 95,  # Number of successes (Passes) in Group 2
+  n2 = 100  # Total sample size of Group 2
+)
+print(fisher.lolcat)
+```
+
 
 ## 2. McNemar’s Test for Change (Dependent Groups)
 
