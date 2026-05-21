@@ -44,11 +44,12 @@ START: Two-Sample Hypothesis Test for Variances (σ₁² vs. σ₂²)
 ```
 
 
-## 1. Core Framework and Case References
+## [1] Independent Samples (Distinct groups, independent observations) 
 
 ### Case A: Independent Samples - Raw Vectors
 * **Experimental Design**: Observations are compiled across two completely unlinked, separate populations. Parent distributions are strictly assumed to follow a normal distribution.
 * **Test Statistic & Degrees of Freedom**:
+
 $$F = \frac{s_1^2}{s_2^2} \quad \text{where } df_1 = n_1 - 1, \; df_2 = n_2 - 1$$
 
 > 📌 **Computational Practicality**: By convention, the larger sample variance is assigned to the numerator ($s_1^2 \ge s_2^2$). This maps the test statistic to $F \ge 1$, simplifying manual calculations to the right tail of the F-distribution.
