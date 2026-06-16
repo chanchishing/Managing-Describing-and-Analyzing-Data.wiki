@@ -1,6 +1,6 @@
 ## Two Independent Sample Poisson Count (Rate) Test
 
-The **Two Independent Sample Poisson Count (Rate) Test** is utilized in data analytics and statistics to determine if there is a significant difference between the event rates of two distinct, independent groups when the underlying data consists of discrete count data.
+The **Two Independent Sample Poisson Count (Rate) Test** is utilized in data analytics and statistics to determine if there is a significant difference between the event rates of two distinct, independent groups when the underlying data consists of discrete count data.  Using the sum of the sample to check for a difference works because of a unique mathematical rule of the Poisson distribution: the sum of independent Poisson variables is also a Poisson variable.
 
 ### Underlying Assumptions
 To guarantee the statistical validity of this test, the following two core criteria must be strictly satisfied:
@@ -16,7 +16,7 @@ When analyzing rate differences computationally within the `lolcat` library envi
 | Analysis Objective | `lolcat` Routine Function Call |
 | :--- | :--- |
 | **Test for the Poisson Distribution** | `poisson.dist.test` |
-| **Two Sample Poisson Test** | `poisson.test.twosample.simple` |
+| **Two Sample Poisson Test**<br>Using sum of the two random Poisson samples and the respective no. of observation taken | `poisson.test.twosample.simple` |
 
 > ### 💡 Tutor Insight: Strategic Analytical Workflow
 > In real-world data pipelines or exam problems, never execute a comparison without checking your entry assumptions first. The proper operational order is:
