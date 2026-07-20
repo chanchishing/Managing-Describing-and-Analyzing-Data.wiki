@@ -10,10 +10,10 @@
 
 [05 Power Analysis & Hypothesis Testing](https://github.com/chanchishing/Managing-Describing-and-Analyzing-Data/wiki/05-Power-Analysis-&-Hypothesis-Testing)
 
-[07 Two‐Sample Hypothesis Testing of Mean](https://github.com/chanchishing/Managing-Describing-and-Analyzing-Data/wiki/07-Two%E2%80%90Sample-Hypothesis-Testing-of-Mean)
+[06 Two‐Sample Hypothesis Testing of Mean](https://github.com/chanchishing/Managing-Describing-and-Analyzing-Data/wiki/06-Two%E2%80%90Sample-Hypothesis-Testing-of-Mean)
 
-[08 Two‐Sample Hypothesis Testing of Variance](https://github.com/chanchishing/Managing-Describing-and-Analyzing-Data/wiki/08-Two%E2%80%90Sample-Hypothesis-Testing-of-Variance)
+[07 Two‐Sample Hypothesis Testing of Variance](https://github.com/chanchishing/Managing-Describing-and-Analyzing-Data/wiki/07-Two%E2%80%90Sample-Hypothesis-Testing-of-Variance)
 
-[09 Hypothesis Testing for Proportions](https://github.com/chanchishing/Managing-Describing-and-Analyzing-Data/wiki/09-Hypothesis-Testing-for-Proportions)
+[08 Hypothesis Testing for Proportions](https://github.com/chanchishing/Managing-Describing-and-Analyzing-Data/wiki/08-Hypothesis-Testing-for-Proportions)
 
-[10 Two Independent Sample Poisson Count (Rate) Test](https://github.com/chanchishing/Managing-Describing-and-Analyzing-Data/wiki/10-Two-Independent-Sample-Poisson-Count-(Rate)-Test)
+[09 Two Independent Sample Poisson](https://github.com/chanchishing/Managing-Describing-and-Analyzing-Data/wiki/09-Two-Independent-Sample-Poisson-Count-(Rate)-Test)
